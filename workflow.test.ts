@@ -61,7 +61,7 @@ test("rolls back completed steps in reverse order on failure", async () => {
   const workflow = new Workflow<Ctx>([step1, step2, step3]);
   const ctx: Ctx = { events };
 
-  expect(workflow.execute(ctx)).rejects.toThrow("boom");
+  await expect(workflow.execute(ctx)).rejects.toThrow("boom");
 
   expect(events).toEqual([
     "action1",
